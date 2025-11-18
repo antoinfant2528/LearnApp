@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificate | AptLearn</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- PDF Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+      .certificate-main {
+        background: linear-gradient(120deg, #f3f6fd 60%, #e0e7ff 100%);
+      }
+
+      /* ---------- Hidden Certificate Template ---------- */
+      #hiddenCertificate {
+        display: none;
+        width: 900px;
+        padding: 40px 0;
+        background: white;
+        position: relative;
+        font-family: Arial, sans-serif;
+      }
+
+      .side-box {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 230px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .side-left { left: 0; }
+      .side-right { right: 0; }
+
+      .chevron {
+        width: 130px;
+        height: 130px;
+        background: linear-gradient(45deg, #fff56a, #e4d93f);
+        transform: rotate(45deg);
+        border-radius: 12px;
+        opacity: 0.8;
+      }
+
+      .title-small {
+        font-size: 18px;
+        letter-spacing: 2px;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .title-big {
+        font-size: 48px;
+        font-weight: bold;
+        text-align: center;
+        letter-spacing: 3px;
+      }
+
+      #certNameFinal {
+        font-size: 34px;
+        text-align: center;
+        margin-top: 10px;
+        letter-spacing: 4px;
+        font-weight: 600;
+      }
+
+      .desc {
+        width: 70%;
+        margin: 20px auto;
+        line-height: 1.5;
+        text-align: center;
+        color: #666;
+      }
+        .top-navbar {
+            width: 100vw;
+            background: #fff;
+            box-shadow: 0 2px 12px #2563eb11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            padding: 0 32px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            height: 64px;
+          }
+          .navbar-logo {
+            display: flex;
+            align-items: center;
+            height: 48px;
+            margin-right: 32px;
+          }
+          .navbar-logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+          }
+          .navbar-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+          }
+          .navbar-links li {
+            display: inline-block;
+          }
+          .navbar-links a {
+            display: block;
+            padding: 18px 0;
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.08rem;
+            transition: color 0.2s;
+          }
+          .navbar-links a.active,
+          .navbar-links a:hover {
+            color: #fbbf24;
+          }
+          @media (max-width: 900px) {
+            .top-navbar {
+              flex-direction: column;
+              height: auto;
+              padding: 0 8px;
+              gap: 12px;
+            }
+            .navbar-logo {
+              margin-right: 0;
+              margin-bottom: 8px;
+            }
+            .navbar-links {
+              gap: 12px;
+            }
+            .navbar-links a {
+              font-size: 1rem;
+              padding: 12px 0;
+            }
+          }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR (UNCHANGED) -->
+    <nav class="top-navbar">
+      <div class="navbar-logo">
+        <img
+          src="assets/logo/learnapp logo.jpeg"
+          alt="AptLearn Logo"
+          style="height: 70px; width: auto; vertical-align: middle"
+        />
+      </div>
+      <ul class="navbar-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="challenge.html">Challenge</a></li>
+        <li><a href="certificate.html" class="active">Certificate</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+
+    <main
+      class="certificate-main"
+      style="
+        margin-top: 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: calc(100vh - 64px);
+        padding: 32px 0;
+      "
+    >
+      <section
+        class="certificate-preview"
+        style="
+          padding: 32px 24px;
+          max-width: 600px;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        "
+      >
+        <h2 style="color: #2563eb">Download Your Certificate</h2>
+        <p style="color: #444">Enter your full name:</p>
+        <p>Note: Please enter your full name as you want it to appear on the certificate.</p>
+        <input
+          type="text"
+          id="certStudentNameInput"
+          placeholder="Full Name"
+          style="
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #2563eb33;
+            margin: 8px 0;
+            max-width: 220px;
+          "
+        />
+
+        <button
+          id="downloadCertBtn"
+          onclick="downloadCertificate()"
+          style="
+            margin-top: 24px;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+          "
+        >
+          Download Certificate
+        </button>
+      </section>
+    </main>
+
+    <!-- HIDDEN CERTIFICATE (AUTO PDF TEMPLATE) -->
+    <div id="hiddenCertificate">
+      <div class="side-box side-left"><div class="chevron"></div></div>
+      <div class="side-box side-right"><div class="chevron"></div></div>
+
+      <div class="title-small">CERTIFICATE OF</div>
+      <div class="title-big">COMPLETION</div>
+
+      <p style="text-align:center; margin-top:20px;">This is to certify that</p>
+
+      <div id="certNameFinal">STUDENT NAME</div>
+
+      <div class="desc">
+        has successfully completed the 15-Day Interview Challenge on AptLearn.
+      </div>
+    </div>
+
+    <script >
+        async function downloadCertificate() {
+  const studentName = document.getElementById("certStudentNameInput").value.trim();
+          const fullnameInput = studentName.toUpperCase();
+  if (fullnameInput === "") {
+    alert("Please enter your name before downloading the certificate.");
+    return;
+  }
+
+  const completionDate = new Date().toLocaleDateString();
+  const score = "95%"; // You can generate dynamically later
+
+  // Load Logo
+  const logoUrl = "assets/logo/learnapp logo.jpeg";
+  const logoImg = new Image();
+  logoImg.src = logoUrl;
+  await new Promise((res) => (logoImg.onload = res));
+
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF("l", "mm", "a4");
+
+  const pageWidth = 297;
+  const pageHeight = 210;
+
+  // ============================
+  // 🔶 YELLOW BORDER
+  // ============================
+  pdf.setDrawColor(255, 191, 0);
+  pdf.setLineWidth(6);
+  pdf.rect(6, 6, pageWidth - 12, pageHeight - 12);
+
+  // ============================
+  // 🔶 YELLOW GEOMETRIC SHAPES (like sample)
+  // ============================
+
+  // Left vertical thick stripe
+  pdf.setFillColor(255, 191, 0);
+  pdf.rect(20, 20, 8, 170, "F");
+
+  // Right arrow shape
+  pdf.triangle(
+    pageWidth - 30, 30,
+    pageWidth - 10, 105,
+    pageWidth - 30, 180,
+    "F"
+  );
+
+  // Small bottom-left triangle
+  pdf.triangle(20, 190, 40, 190, 20, 170, "F");
+
+  // ============================
+  // 🔷 LOGO
+  // ============================
+  pdf.addImage(logoImg, "JPEG", 25, 25, 35, 35);
+
+  // ============================
+  // 🔵 TITLE
+  // ============================
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(30);
+  pdf.text("CERTIFICATE OF ACHIEVEMENT", pageWidth / 2, 55, { align: "center" });
+
+  // ============================
+  // ✨ NEW PROFESSIONAL CONTENT
+  // ============================
+
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(14);
+  pdf.text("This certificate is proudly presented to", pageWidth / 2, 78, { align: "center" });
+
+  // Student Name
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(26);
+  pdf.text(fullnameInput, pageWidth / 2, 98, { align: "center" });
+
+  // New Description
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(14);
+  pdf.text(
+    "for successfully completing the intensive",
+    pageWidth / 2,
+    118,
+    { align: "center" }
+  );
+
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(20);
+  pdf.setTextColor(255, 191, 0);
+  pdf.text("15-Day Interview Preparation Challenge", pageWidth / 2, 134, { align: "center" });
+
+  pdf.setTextColor(0, 0, 0);
+  pdf.setFontSize(14);
+  pdf.text(
+    "demonstrating dedication, consistency, and outstanding performance.",
+    pageWidth / 2,
+    150,
+    { align: "center" }
+  );
+
+  // DATE + SCORE
+  pdf.setFont("helvetica", "bold");
+  pdf.text(`Date of Completion: ${completionDate}`, pageWidth / 2, 168, { align: "center" });
+
+  pdf.text(`Final Score: ${score}`, pageWidth / 2, 182, { align: "center" });
+
+  // Footer
+  pdf.setFontSize(14);
+  pdf.text("AptLearn • Empowering Learners Everywhere", pageWidth / 2, 196, { align: "center" });
+
+  // Save File
+  pdf.save(`${fullnameInput.replace(/ /g, "_")}_AptLearn_Certificate.pdf`);
+}
+
+    </script>
+  </body>
+</html>

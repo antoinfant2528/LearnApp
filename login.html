@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | AptLearn</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(120deg, #2563eb 0%, #fbbf24 100%);
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .login-container {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px #2563eb22;
+        padding: 40px 32px 32px 32px;
+        max-width: 350px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .login-container h2 {
+        color: #2563eb;
+        margin-bottom: 18px;
+        font-weight: 700;
+      }
+      .login-form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .login-form label {
+        font-weight: 600;
+        color: #2563eb;
+        margin-bottom: 4px;
+      }
+      .login-form input {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #2563eb33;
+        font-size: 1rem;
+        outline: none;
+      }
+      .login-btn {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 12px 0;
+        margin-top: 10px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .login-btn:hover {
+        background: #fbbf24;
+        color: #2563eb;
+      }
+      .login-logo {
+        height: 48px;
+        margin-bottom: 18px;
+      }
+      @media (max-width: 500px) {
+        .login-container {
+          padding: 24px 6vw 18px 6vw;
+          max-width: 98vw;
+        }
+        .login-logo {
+          height: 36px;
+        }
+        .login-form input {
+          font-size: 0.98rem;
+        }
+        .login-btn {
+          font-size: 1rem;
+          padding: 10px 0;
+        }
+      }
+      .login-container {
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <a href="index.html"
+        ><img
+          src="assets/logo/learnapp logo.jpeg"
+          alt="AptLearn Logo"
+          class="login-logo"
+      /></a>
+      <h2>Student Login</h2>
+      <form class="login-form" id="loginForm">
+        <label for="studentName">Name</label>
+        <input type="text" id="studentName" name="studentName" required />
+        <label for="studentEmail">Email ID</label>
+        <input type="email" id="studentEmail" name="studentEmail" required />
+        <label for="studentPassword">Password</label>
+        <div style="position: relative; display: flex; align-items: center">
+          <input
+            type="password"
+            id="studentPassword"
+            name="studentPassword"
+            required
+            style="flex: 1"
+          />
+          <button
+            type="button"
+            id="togglePassword"
+            style="
+              position: absolute;
+              right: 8px;
+              background: none;
+              border: none;
+              cursor: pointer;
+              font-size: 1.2rem;
+              color: #2563eb;
+            "
+            aria-label="Toggle password visibility"
+          >
+            👁️
+          </button>
+        </div>
+        <div style="font-size: 0.95rem; color: #888; margin-top: 4px">
+          Password must be at least 8 characters, include a number and a special
+          character.
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+      <div
+        id="loginMessage"
+        style="margin-top: 12px; color: #e11d48; font-weight: 600"
+      ></div>
+    </div>
+    <script>
+      // Password show/hide toggle with icon
+      document
+        .getElementById("togglePassword")
+        .addEventListener("click", function () {
+          const pwd = document.getElementById("studentPassword");
+          if (pwd.type === "password") {
+            pwd.type = "text";
+            this.textContent = "🙈";
+          } else {
+            pwd.type = "password";
+            this.textContent = "👁️";
+          }
+        });
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("studentName").value.trim();
+          const email = document.getElementById("studentEmail").value.trim();
+          const password = document.getElementById("studentPassword").value;
+          // Password pattern check
+          const pattern =
+            /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,}$/;
+          if (!name || !email || !password) {
+            document.getElementById("loginMessage").textContent =
+              "All fields are required.";
+            return;
+          }
+          if (!pattern.test(password)) {
+            document.getElementById("loginMessage").textContent =
+              "Password must be at least 8 characters, include a number and a special character.";
+            return;
+          }
+          // Simulate login (replace with real logic as needed)
+          localStorage.setItem("aptlearn_student_name", name);
+          localStorage.setItem("aptlearn_student_email", email);
+          document.getElementById("loginMessage").style.color = "#22c55e";
+          document.getElementById("loginMessage").textContent =
+            "Login successful! Redirecting...";
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 1200);
+        });
+        
+    </script>
+  </body>
+</html>

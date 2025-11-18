@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings | AptLearn</title>
+    <link rel="stylesheet" href="css/style.css" />
+        <style>
+          .settings-main {
+            background: linear-gradient(120deg, #f3f6fd 60%, #e0e7ff 100%);
+          }
+          #settingsForm {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px #2563eb11;
+            padding: 32px 24px;
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+          }
+          .settings-input {
+            border-radius: 8px;
+            border: 1px solid #2563eb33;
+            padding: 10px;
+            font-size: 1rem;
+          }
+          .primary-btn,
+          .danger-btn {
+            border-radius: 8px;
+          }
+          @media (max-width: 700px) {
+            #settingsForm {
+              max-width: 98vw;
+            }
+          }
+          .top-navbar {
+            width: 100vw;
+            background: #fff;
+            box-shadow: 0 2px 12px #2563eb11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            padding: 0 32px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            height: 64px;
+          }
+        
+          .navbar-logo img {
+  height: 59px;
+  width: auto;
+  
+}
+          .navbar-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+          }
+          .navbar-links li {
+            display: inline-block;
+          }
+          .navbar-links a {
+            display: block;
+            padding: 18px 0;
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.08rem;
+            transition: color 0.2s;
+          }
+          .navbar-links a.active,
+          .navbar-links a:hover {
+            color: #fbbf24;
+          }
+          @media (max-width: 900px) {
+            .top-navbar {
+              flex-direction: column;
+              height: auto;
+              padding: 0 8px;
+              gap: 12px;
+            }
+            .navbar-logo {
+              margin-right: 0;
+              margin-bottom: 8px;
+            }
+            .navbar-links {
+              gap: 12px;
+            }
+            .navbar-links a {
+              font-size: 1rem;
+              padding: 12px 0;
+            }
+          }
+          .user-info-box {
+            background: #f3f6fd;
+            border-radius: 18px;
+            padding: 32px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 24px #2563eb22;
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            font-size: 1.35rem;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateY(-32px);
+            animation: fadeInUserBox 0.8s cubic-bezier(0.4, 1.4, 0.6, 1) 0.2s
+              forwards;
+          }
+          @keyframes fadeInUserBox {
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          .user-info-box div {
+            font-weight: 700;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.18em;
+          }
+          .user-info-box span {
+            color: #222;
+            font-weight: 600;
+            margin-left: 6px;
+            font-size: 1.08em;
+          }
+          @media (max-width: 600px) {
+            .user-info-box {
+              max-width: 98vw;
+              font-size: 1rem;
+              padding: 12px 6vw;
+            }
+          }
+        </style>
+  </head>
+  <body>
+    <nav class="top-navbar">
+      <div class="navbar-logo">
+        <img
+          src="assets/logo/learnapp logo.jpeg"
+          alt="AptLearn Logo"
+          style=" height: 70px;
+            width: auto; 
+            vertical-align: middle"
+        />
+      </div>
+      <ul class="navbar-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="challenge.html">Challenge</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="settings.html" class="active">Settings</a></li>
+      </ul>
+    </nav>
+    <main
+      class="settings-main"
+      style="
+        margin-top: 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: calc(100vh - 64px);
+        background: linear-gradient(120deg, #f3f6fd 60%, #e0e7ff 100%);
+        padding: 32px 0;
+      "
+    >
+      <h2>Settings</h2>
+      <div
+        class="user-info-box"
+        style="
+          background: #f3f6fd;
+          border-radius: 18px;
+          padding: 32px 32px;
+          margin-bottom: 24px;
+          box-shadow: 0 4px 24px #2563eb22;
+          max-width: 600px;
+          width: 100%;
+        "
+      >
+        <div style="font-weight: 700; color: #2563eb">
+          👤 Name: <span id="settingsUserName"></span>
+        </div>
+        <div style="font-weight: 700; color: #2563eb">
+          ✉️ Email: <span id="settingsUserEmail"></span>
+        </div>
+        <div style="font-weight: 700; color: #2563eb">
+          🕒 Login Date: <span id="settingsLoginDate"></span>
+        </div>
+        <button
+          id="logoutBtn"
+          style="
+            margin-top: 18px;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: #e11d48;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #e11d4811;
+            cursor: pointer;
+            transition: background 0.2s;
+          "
+        >
+          Logout
+        </button>
+      </div>
+    </main>
+    <script src="js/main.js"></script>
+    <script>
+      // Show user info from localStorage
+      document.getElementById("settingsUserName").textContent =
+        localStorage.getItem("aptlearn_student_name") || "-";
+      document.getElementById("settingsUserEmail").textContent =
+        localStorage.getItem("aptlearn_student_email") || "-";
+      // Show login date (set on login if not present)
+      if (!localStorage.getItem("aptlearn_login_date")) {
+        const now = new Date();
+        localStorage.setItem("aptlearn_login_date", now.toLocaleString());
+      }
+      document.getElementById("settingsLoginDate").textContent =
+        localStorage.getItem("aptlearn_login_date") || "-";
+      document.getElementById("logoutBtn").onclick = function () {
+        localStorage.removeItem("aptlearn_student_name");
+        localStorage.removeItem("aptlearn_student_email");
+        localStorage.removeItem("aptlearn_login_date");
+        window.location.href = "index.html";
+      };
+    </script>
+  </body>
+</html>

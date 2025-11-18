@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | AptLearn</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    
+  </head>
+  <body>
+  <nav class="top-navbar">
+      <div class="navbar-logo">
+        <img
+          src="assets/logo/learnapp logo.jpeg"
+          alt="AptLearn Logo"
+          style="height: 70px; width: auto; vertical-align: middle"
+        />
+      </div>
+      <ul class="navbar-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="challenge.html">Challenge</a></li>
+        <li><a href="certificate.html" class="active">Certificate</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+    <main class="dashboard-main" style="margin-top: 64px">
+      <section class="dashboard-header">
+        <h2>Welcome, <span id="userName"></span>!</h2>
+        <div class="progress-circle" id="progressCircle">
+          <span id="progressText">0/15</span>
+        </div>
+        <div class="dashboard-quote" id="dashboardQuote"></div>
+        <div class="nexttopic" id="nextTopic"></div>
+      </section>
+      <section class="day-cards" id="dayCards"></section>
+    </main>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

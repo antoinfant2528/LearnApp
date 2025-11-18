@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Challenge | AptLearn</title>
+    <link rel="stylesheet" href="css/style.css" />
+        <style>
+          .challenge-main {
+            background: linear-gradient(120deg, #f3f6fd 60%, #e0e7ff 100%);
+          }
+          .challenge-section,
+          .challenge-day-header {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px #2563eb11;
+            padding: 28px 18px;
+            margin-bottom: 28px;
+            width: 100%;
+            max-width: 700px;
+          }
+          .video-wrapper {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px #2563eb22;
+            margin-bottom: 12px;
+          }
+          @media (max-width: 800px) {
+            .challenge-section,
+            .challenge-day-header {
+              max-width: 98vw;
+            }
+          }
+          .top-navbar {
+            width: 100vw;
+            background: #fff;
+            box-shadow: 0 2px 12px #2563eb11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            padding: 0 32px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            height: 64px;
+          }
+          .navbar-logo {
+            display: flex;
+            align-items: center;
+            height: 48px;
+            margin-right: 32px;
+          }
+          .navbar-logo img {
+            height: 36px;
+            width: auto;
+            display: block;
+          }
+          .navbar-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+          }
+          .navbar-links li {
+            display: inline-block;
+          }
+          .navbar-links a {
+            display: block;
+            padding: 18px 0;
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.08rem;
+            transition: color 0.2s;
+          }
+          .navbar-links a.active,
+          .navbar-links a:hover {
+            color: #fbbf24;
+          }
+          @media (max-width: 900px) {
+            .top-navbar {
+              flex-direction: column;
+              height: auto;
+              padding: 0 8px;
+              gap: 12px;
+            }
+            .navbar-logo {
+              margin-right: 0;
+              margin-bottom: 8px;
+            }
+            .navbar-links {
+              gap: 12px;
+            }
+            .navbar-links a {
+              font-size: 1rem;
+              padding: 12px 0;
+            }
+          }
+        </style>
+  </head>
+  <body>
+    <nav class="top-navbar">
+      <div class="navbar-logo">
+          <img
+          src="assets/logo/learnapp logo.jpeg"
+          alt="AptLearn Logo"
+          style=" height: 70px;
+            width: auto; 
+            vertical-align: middle"
+        />
+      </div>
+      <ul class="navbar-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="challenge.html" class="active">Challenge</a></li>
+        <li><a href="certificate.html">Certificate</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+      <button id="darkModeToggle" class="sidebar-btn"></button>
+    </nav>
+    <main
+      class="challenge-main"
+      style="
+        margin-top: 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: calc(100vh - 64px);
+        background: linear-gradient(120deg, #f3f6fd 60%, #e0e7ff 100%);
+        padding: 32px 0;
+      "
+    >
+      <section class="challenge-day-header">
+        <h2 id="challengeDayTitle">Day 1: Aptitude</h2>
+      </section>
+      <section class="challenge-section" id="videoSection">
+        <h3>Step 1: Watch Video</h3>
+        <div class="video-wrapper">
+          <iframe
+            id="challengeVideo"
+            width="100%"
+            height="240"
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <button id="watchCompleteBtn" class="primary-btn" disabled>
+          Watch Complete
+        </button>
+      </section>
+      <section class="challenge-section" id="quizSection" style="display: none">
+        <h3>Step 2: Quiz</h3>
+        <div id="quizTimer">20:00</div>
+        <form id="quizForm"></form>
+        <button id="submitQuizBtn" class="primary-btn">Submit Quiz</button>
+        <div id="quizMessage"></div>
+        <button
+          id="proceedToNotesBtn"
+          class="primary-btn"
+          style="display: none"
+        >
+          Proceed to Notes
+        </button>
+      </section>
+      <section
+        class="challenge-section"
+        id="notesSection"
+        style="display: none"
+      >
+        <h3>Step 3: Notes</h3>
+        <div class="notes-box" id="notesBox"></div>
+        <button id="markDayCompleteBtn" class="primary-btn">
+          Mark Day Complete
+        </button>
+      </section>
+    </main>
+    <script src="js/quiz.js"></script>
+  </body>
+</html>
